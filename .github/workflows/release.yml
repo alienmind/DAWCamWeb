@@ -1,0 +1,30 @@
+# A tag v1.2.3 makes a release with the plugins of this repo as files. Their address for the latest one stays the same:
+# https://github.com/<owner>/<repo>/releases/latest/download/<module>.wasm
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run setup
+      - run: npm run build
+      - run: npm test
+      # Hello World is an example: it is released only by the scaffold itself.
+      - run: |
+          cd build
+          if [ "$(ls *.wasm | wc -l)" -gt 1 ]; then rm helloworld.wasm; fi
+          sha256sum *.wasm > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" *.wasm SHA256SUMS --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
