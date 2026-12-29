@@ -1,0 +1,21 @@
+<main>
+	<h1><b>DAW</b>CamWeb</h1>
+	<div id="views">
+		<video id="screen-view" autoplay muted playsinline></video>
+		<video id="camera-view" autoplay muted playsinline></video>
+	</div>
+	<p id="status" role="status">Turn on the camera, the screen, or both.</p>
+	<fieldset id="controls" disabled>
+		<button id="rec" aria-pressed="false">Rec</button>
+		<button id="camera" aria-pressed="false">Camera</button>
+		<button id="screen" aria-pressed="false">Screen</button>
+		<button id="folder"></button>
+		<label title="A take starts with the song and ends 3 s after it stops"><input id="auto" type="checkbox"> AutoRec</label>
+		<label title="AutoRec only while the song is recorded too"><input id="follow" type="checkbox"> Only while recording</label>
+		<label title="Off: a file for the camera and one for the screen"><input id="one-file" type="checkbox"> One file</label>
+		<label>Camera in <select id="corner"><option value="0">top left</option><option value="1">top right</option><option value="2">bottom left</option><option value="3">bottom right</option></select></label>
+		<label>Camera size <input id="size" type="range" min="10" max="50" step="1"> <output id="size-text"></output></label>
+		<label title="Moves the picture against the sound, for a camera that is late">Picture earlier <input id="earlier" type="number" min="-250" max="250" step="5"> ms</label>
+	</fieldset>
+	<ul id="takes"></ul>
+</main>

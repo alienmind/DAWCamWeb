@@ -1,63 +1,58 @@
-# WebDawPlugin
+# DAWCamWeb
 
-[![CI](https://github.com/alienmind/WebDawPlugin/actions/workflows/ci.yml/badge.svg)](https://github.com/alienmind/WebDawPlugin/actions/workflows/ci.yml)
+[![CI](https://github.com/alienmind/DAWCamWeb/actions/workflows/ci.yml/badge.svg)](https://github.com/alienmind/DAWCamWeb/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/alienmind/DAWCamWeb)](https://github.com/alienmind/DAWCamWeb/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A scaffold for audio plugins that run in a web page. A plugin is one `.wasm` file: a [CLAP](https://cleveraudio.org) plugin compiled to
-WebAssembly (WebCLAP), with its interface inside, made with HTML, CSS and JavaScript.
+An audio plugin for web pages that records a jam as a video: the screen, the camera in a corner, and the sound, in one MP4. It is a WebCLAP
+plugin: a [CLAP](https://cleveraudio.org) plugin compiled to WebAssembly, one `.wasm` file with its interface inside.
 
-![Hello World in the host page](doc/helloworld.png)
+![DAWCamWeb films a strdltn window, with Chrome's test camera in the corner](doc/dawcamweb.png)
 
-`modules/helloworld` is a complete small plugin: a gain with a switch and a level meter. The rest is shared: `core/` puts CLAP around a
-plugin, `host/` plays one in a page, `scripts/` and `tests/` build and check it.
+It is the first proof of concept for WebCLAP plugins in [strdltn](https://github.com/alienmind/strdltn), a live coding DAW built on Strudel. The picture shows it
+filming a strdltn window, with Chrome's test picture as the camera.
 
-## Start
+**State: early.** It records in Chrome, with the sound free of gaps, in tests with a made-up camera. A real camera, takes of many minutes, Firefox and
+Safari are not tested yet. [Tell us](https://github.com/alienmind/DAWCamWeb/issues) how it goes on your computer.
 
-You need Node 24, Git and a browser. Windows, macOS or Linux.
+## What it does
+
+- **Rec** by hand, or **AutoRec**: a take starts when the song plays and ends 3 s after it stops.
+- The camera over the screen, in the corner and at the size you pick, or two files.
+- Takes stay in the browser until you download them, or go to a folder you pick once.
+- Everything happens on your computer. Nothing is uploaded.
+- The sound passes through unchanged.
+
+## Get it
+
+[`dawcamweb.wasm`](https://github.com/alienmind/DAWCamWeb/releases/latest/download/dawcamweb.wasm) of the latest release, for a host of WebCLAP plugins. It was tested in the
+host page of this repo and in strdltn, where support for plugins is in development. In a DAW with VST plugins, use [DAWCam](https://github.com/alienmind/dawcam), a separate project.
+
+## Build it
+
+You need Node 24, Git and Chrome or Edge. Windows, macOS or Linux.
 
 ```
 npm install
 npm run setup          # the compiler and the CLAP headers, into .tools: 200 MB, on Windows 700 MB
-npm run build
-npm run serve          # http://127.0.0.1:5180/
+npm run build          # build/dawcamweb.wasm
+npm run serve          # http://127.0.0.1:5180/  pick dawcamweb, Load
 ```
 
-## Your own plugin
-
-1. Make your repo: "Use this template" on GitHub, or, to get later changes of the scaffold with `git merge upstream/main`:
-
-   ```
-   git clone -o upstream https://github.com/alienmind/WebDawPlugin.git MyPlugin
-   cd MyPlugin
-   git remote add origin <your repo>
-   ```
-2. `npm run new my-plugin` copies Hello World to `modules/my-plugin`. Set its id and vendor in `plugin.cpp`.
-3. Add only files of your own: `modules/my-plugin/`, `tests/my-plugin.test.mjs`, `tests/my-plugin.browser.mjs`, `doc/my-plugin.md`. Then the
-   scaffold merges without conflicts, but for `README.md` and `package.json`.
-
-[doc/PORTING.md](doc/PORTING.md) says how to bring a VST3 plugin over.
-
-## Checks
-
 ```
-npm test                 # the built plugins in our host, in Node
-npm run test:browser     # in Chrome without a window, with a made-up camera and no sound card
+npm test                 # when a take starts and what is in it, in Node
+npm run test:browser     # takes in Chrome without a window, read back from the files
+npm run test:strdltn     # on a song in strdltn, which has to be cloned and installed next to this folder
 ```
 
-[doc/ARCHITECTURE.md](doc/ARCHITECTURE.md): how it works. [doc/FACTS.md](doc/FACTS.md): what was measured. [doc/PLAN.md](doc/PLAN.md): what is open.
-
-## Plugins made from it
-
-- [DAWCamWeb](https://github.com/alienmind/DAWCamWeb) records a jam as a video: the screen, the camera and the sound.
-
-A plugin made from this scaffold runs in the host page here, and in [strdltn](https://github.com/alienmind/strdltn), a live coding DAW, where support for
-WebCLAP plugins is in development.
+The plugin is in `modules/dawcamweb`. The rest comes from the scaffold [WebDawPlugin](https://github.com/alienmind/WebDawPlugin); to get its changes:
+`git remote add upstream https://github.com/alienmind/WebDawPlugin.git` once, then `git fetch upstream` and `git merge upstream/main`.
 
 ## Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) says how. A plugin you made from this scaffold is welcome in the list above.
+[CONTRIBUTING.md](CONTRIBUTING.md) says how, and [doc/dawcamweb.md](doc/dawcamweb.md) how it works, what was measured and what is open. A good first step is to try it with
+your camera and browser and open an issue with what you saw.
 
 ## License
 
-[MIT](LICENSE). A plugin made from it may have a license of your choice; keep the notice of this one for the shared code.
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists what else goes into a plugin.
+[MIT](LICENSE). [mediabunny](https://github.com/Vanilagy/mediabunny), which writes the MP4, is under MPL-2.0: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

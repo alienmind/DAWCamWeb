@@ -1,0 +1,29 @@
+/* Red only ever means: a take is being written. */
+:root { --background: #080b10; --panel: #11151c; --raised: #1b212b; --line: #262d38; --faint: #5f6975; --dim: #a1abb5; --text: #edeef2; --cyan: #81e9f6; --red: #fd444c; --amber: #ffb454; }
+body { margin: 0; padding: 12px; font: 13px Inter, system-ui, sans-serif; background: var(--background); color: var(--text); color-scheme: dark; }
+main { max-width: 960px; margin: auto; }
+h1 { font-size: 16px; margin: 0 0 12px; }
+h1 b { color: var(--red); }
+#views { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; background: var(--panel); border: 2px solid var(--line); border-radius: 8px; }
+.recording #views { border-color: var(--red); }
+video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; }
+#views.one { display: block; }
+#views.one:not(.has-camera) #camera-view, #views.one.has-camera:not(.has-screen) #screen-view { display: none; }
+#views.one.has-camera.has-screen #camera-view { position: absolute; width: var(--size); outline: 1px solid var(--line); }
+#views[data-corner="0"] #camera-view, #views[data-corner="1"] #camera-view { top: 16px; }
+#views[data-corner="2"] #camera-view, #views[data-corner="3"] #camera-view { bottom: 16px; }
+#views[data-corner="0"] #camera-view, #views[data-corner="2"] #camera-view { left: 16px; }
+#views[data-corner="1"] #camera-view, #views[data-corner="3"] #camera-view { right: 16px; }
+fieldset { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 0; padding: 0; border: 0; }
+button, select, input[type=number] { font: inherit; color: inherit; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 6px 14px; }
+button:hover { border-color: var(--faint); }
+button[aria-pressed=true] { border-color: var(--cyan); color: var(--cyan); }
+#rec { height: 44px; min-width: 96px; font-size: 15px; font-weight: 700; }
+#rec[aria-pressed=true], .recording #rec { background: var(--red); border-color: var(--red); color: var(--background); }
+input { accent-color: var(--cyan); }
+label { display: inline-flex; gap: 6px; align-items: center; color: var(--dim); }
+#takes { padding: 0; list-style: none; color: var(--dim); }
+#takes li { padding: 4px 0; }
+#takes button { padding: 2px 8px; }
+.bad { color: var(--amber); }
+a { color: var(--cyan); }
