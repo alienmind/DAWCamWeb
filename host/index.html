@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>WebDaw host</title>
+<style>
+	body { margin: 0; font: 14px system-ui, sans-serif; background: #0e1014; color: #e8eaee; }
+	header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 16px; border-bottom: 1px solid #2a2f38; }
+	button, select { font: inherit; padding: 6px 12px; }
+	[aria-pressed=true] { outline: 2px solid #81e9f6; }
+	iframe { width: 100%; height: calc(100vh - 100px); border: 0; }
+	#status { margin-left: auto; color: #a1abb5; }
+</style>
+<header>
+	<select id="plugin" aria-label="Plugin"></select>
+	<button id="load">Load</button>
+	<button id="play" aria-pressed="false" disabled>Play</button>
+	<button id="record" aria-pressed="false" disabled>Record</button>
+	<span id="status">Pick a plugin and load it.</span>
+</header>
+<div id="ui"></div>
+<script type="module">
+	import { openPlugin } from './page.js';
+	const $ = (id) => document.getElementById(id), say = (t) => { $('status').textContent = t; };
+	const names = await (await fetch('/plugins.json')).json();
+	$('plugin').append(...names.map((n) => new Option(n)));
+	let context, plugin, tone;
+	const transport = { playing: false, recording: false };
+	const update = () => { for (const k of ['play', 'record']) $(k).ariaPressed = String(transport[k === 'play' ? 'playing' : 'recording']); plugin.setTransport(transport); };
+	$('load').onclick = async () => {
+		try {
+			context ??= new AudioContext();
+			await context.resume();
+			tone?.stop(); plugin?.close(); $('ui').replaceChildren();
+			Object.assign(transport, { playing: false, recording: false });
+			plugin = await openPlugin(context, `/build/${$('plugin').value}.wasm`, { container: $('ui'), trusted: true });
+			plugin.node.connect(context.destination);
+			window.webdaw = { context, plugin, transport, update };   // for the console and the tests
+			$('play').disabled = $('record').disabled = false;
+			update();
+			say(`${plugin.info.name} ${plugin.info.version}, latency ${plugin.info.latency} samples, ${context.sampleRate} Hz`);
+		} catch (e) { say(e.message); }
+	};
+	$('play').onclick = () => {
+		transport.playing = !transport.playing;
+		if (transport.playing) {
+			tone = new OscillatorNode(context, { frequency: 110, type: 'triangle' });
+			tone.connect(new GainNode(context, { gain: 0.2 })).connect(plugin.node);
+			tone.start();
+		} else tone?.stop();
+		update();
+	};
+	$('record').onclick = () => { transport.recording = !transport.recording; update(); };
+</script>
+</html>

@@ -1,0 +1,6 @@
+body { margin: 0; padding: 16px; font: 14px system-ui, sans-serif; background: #15181d; color: #e8eaee; }
+h1 { font-size: 16px; margin: 0 0 12px; }
+label { display: grid; grid-template-columns: 9em 1fr 6em; gap: 12px; align-items: center; margin: 8px 0; }
+input[type=checkbox] { justify-self: start; }
+output { text-align: right; font-variant-numeric: tabular-nums; }
+meter { width: 100%; }

@@ -1,0 +1,23 @@
+{
+  "name": "webdawplugin",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Scaffold for WebCLAP plugins: CLAP audio plugins in WebAssembly, with a web page as their interface",
+  "license": "MIT",
+  "repository": "github:alienmind/WebDawPlugin",
+  "engines": {
+    "node": ">=24"
+  },
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "build": "node scripts/build.mjs",
+    "new": "node scripts/new-module.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
